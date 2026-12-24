@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-026",
+  "summary": "Add offer-delivery lifecycle blueprint and verify twin binding drift (TL-01, TL-02)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-026/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/TWIN_BINDING.md",
+    "standard/blueprint.offer-delivery.json",
+    "standard/test_offer_delivery.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "cbc59944a17ef01635ade1a647994427e52915b8",
+    "targetBranch": "main",
+    "outcome": "Add offer-delivery/v1 6-stage lifecycle blueprint, receipt tests, and verified digitaltwin-run/twin binding drift documentation (TL-01, TL-02).",
+    "nonGoals": [
+      "No live LLM calls, network dispatch, runtime deployment, or authority escalation."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add offer-delivery/v1 6-stage lifecycle blueprint, receipt tests, and verified digitaltwin-run/twin binding drift documentation (TL-01, TL-02).",
+      "components": [
+        {
+          "name": "standard",
+          "paths": [
+            "docs/TWIN_BINDING.md",
+            "standard/blueprint.offer-delivery.json",
+            "standard/test_offer_delivery.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add standard/blueprint.offer-delivery.json and standard/test_offer_delivery.py."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s standard -p 'test_*.py'"
+        ],
+        "evidence": "standard/test_offer_delivery.py"
+      }
+    ]
+  }
+}

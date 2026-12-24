@@ -140,12 +140,32 @@ It composes an observational Twin with Doctor, Repair, Validator and protected
 delivery without granting authority. See
 [`ECOSYSTEM_AGENT_BINDING.md`](ECOSYSTEM_AGENT_BINDING.md).
 
-## Related provenance note
+## Verified downstream binding snapshot (`digitaltwin-run/twin`)
 
-`profiles/generic-twin.json` pins `lifecycle-dsl` to
-`https://github.com/subactor/lifecycle`. That repository was transferred and
-the GitHub API now answers `wellmanifest/lifecycle` for it. The commit
-`f3b8e13eb17128fd0f3ff05ac45fc99c99c470c4` still resolves, but the recorded
-URL only works through a redirect, which is not immutable provenance. The
-`repository` field should be updated in the same ticket that records the
-binding above.
+Checked read-only against `digitaltwin-run/twin@81790df55bbcb323a927a506e45b9ab95baec3cd`
+(`profiles/generic-twin.json` and `spec/TWIN_STANDARD.md`), without introducing
+a second implementation:
+
+- `contractSources[].id = "lifecycle-dsl"` already points to
+  `https://github.com/wellmanifest/lifecycle` (commit
+  `f3b8e13eb17128fd0f3ff05ac45fc99c99c470c4`, `spec/LIFECYCLE_DSL.md`,
+  raw-byte digest `sha256:358c6718838a9f8e74cf95db83ffdda5b63b5df6d4369c36682b7583272dc465`).
+  Any historical `subactor/lifecycle` or `subactor/twin` URL is redirect
+  provenance only, not a second owner or implementation.
+- Digest kind boundary is explicit:
+  - `contractSources[].digest` pins **raw artifact bytes** (`sha256:...`).
+  - `lifecycle.blueprintRef.definitionDigest` pins **canonical JSON** (`sha256:...`).
+- Observed revision/host drift (must be updated in a `digitaltwin-run/twin` ticket, not silently rewritten here):
+  - `generic-twin.json` pins `twin-lifecycle-standard` to
+    `6ca123f32c8a448a28b99cd68ca2e5b2ae4f83fa`
+    (`digest: sha256:1da3f85aae2895d31eed491e4189026cb725fa0395a7601e0e7b615a20e10cfe`)
+    and `blueprintRef` `lifecycle://wellmanifest.dev/twin-reference/v1`
+    (`sha256:cd1795c6befea022e8a21d4f5e4c0c66f9b6eb86a5c32803ff569f44f93743ad`).
+  - Current `wellmanifest/twin-lifecycle` (`cbc59944a17ef01635ade1a647994427e52915b8`)
+    uses `lifecycle://wellmanifest.com/twin-reference/v1`
+    (`sha256:40ec13508cd46a2f1ee0d512998bad54fe3911f8eb6c7bb6a27ff10c1b3f502e`)
+    and schema digest
+    `sha256:98c2d346340aabd4b28ed860c469c3762971040be3aded721d7d6ae6bfb06e4f`.
+- Offer-to-delivery blueprint: [`standard/blueprint.offer-delivery.json`](../standard/blueprint.offer-delivery.json)
+  (`offer-delivery/v1`) defines `recon`, `variant`, `acceptance`, `deployment`,
+  `handover`, and revision-preserving `scope-change`.

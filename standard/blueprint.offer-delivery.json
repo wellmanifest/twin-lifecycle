@@ -1,0 +1,151 @@
+{
+  "schema": "wellmanifest.twin-lifecycle/v1",
+  "kind": "lifecycle-blueprint",
+  "blueprintId": "offer-delivery",
+  "version": "v1",
+  "definitionUri": "lifecycle://wellmanifest.com/offer-delivery/v1",
+  "intent": "Offer-to-delivery lifecycle: recon, variant, acceptance, deployment, handover and revision-preserving scope change",
+  "immutable": true,
+  "initialStage": "recon",
+  "approverRoles": [
+    "role:owner",
+    "role:client-approver",
+    "role:delivery-approver",
+    "role:change-approver"
+  ],
+  "replayExecutesTransitions": false,
+  "approvalGrantsAuthority": false,
+  "stages": [
+    {
+      "id": "recon",
+      "intent": "Bounded requirements, facts and unknowns are recorded before proposing any variant",
+      "entryCriteria": ["criterion:intent-recorded"],
+      "exitCriteria": ["criterion:scope-bounded", "criterion:facts-classified"],
+      "requiredArtifacts": ["artifact:offer.recon"],
+      "repeatable": false,
+      "terminal": false
+    },
+    {
+      "id": "variant",
+      "intent": "One immutable candidate variant snapshot isolates client view from internal cost data",
+      "entryCriteria": ["criterion:facts-classified"],
+      "exitCriteria": ["criterion:variant-pinned", "criterion:cost-snapshot-isolated"],
+      "requiredArtifacts": ["artifact:offer.variant"],
+      "repeatable": true,
+      "terminal": false
+    },
+    {
+      "id": "acceptance",
+      "intent": "Authorized client approver records acceptance bound to the exact variant revision digest",
+      "entryCriteria": ["criterion:variant-pinned"],
+      "exitCriteria": [
+        "criterion:acceptance-digest-pinned",
+        "criterion:authority-verified",
+        "criterion:change-request-recorded",
+        "criterion:new-revision-id-assigned"
+      ],
+      "requiredArtifacts": ["artifact:offer.acceptance"],
+      "repeatable": true,
+      "terminal": false
+    },
+    {
+      "id": "deployment",
+      "intent": "Authorized execution delivers the accepted revision without mutating the accepted snapshot",
+      "entryCriteria": ["criterion:acceptance-digest-pinned"],
+      "exitCriteria": [
+        "criterion:deployment-receipt-recorded",
+        "criterion:acceptance-tests-passed",
+        "criterion:change-request-recorded",
+        "criterion:accepted-snapshot-preserved"
+      ],
+      "requiredArtifacts": ["artifact:offer.deployment.receipt"],
+      "repeatable": false,
+      "terminal": false
+    },
+    {
+      "id": "handover",
+      "intent": "Final acceptance receipt recorded; delivery completes with immutable history",
+      "entryCriteria": ["criterion:acceptance-tests-passed"],
+      "exitCriteria": [],
+      "requiredArtifacts": ["artifact:offer.handover.receipt"],
+      "repeatable": false,
+      "terminal": true
+    },
+    {
+      "id": "scope-change",
+      "intent": "Scope change allocates a new revision while preserving the previously accepted snapshot unchanged",
+      "entryCriteria": ["criterion:change-request-recorded"],
+      "exitCriteria": ["criterion:accepted-snapshot-preserved", "criterion:new-revision-id-assigned"],
+      "requiredArtifacts": ["artifact:offer.scope-change"],
+      "repeatable": true,
+      "terminal": false
+    }
+  ],
+  "transitions": [
+    {
+      "action": "propose-variant",
+      "from": "recon",
+      "to": "variant",
+      "requiredCriteria": ["criterion:scope-bounded", "criterion:facts-classified"],
+      "approverRoles": ["role:owner"],
+      "failClosed": true,
+      "reversible": false
+    },
+    {
+      "action": "submit-acceptance",
+      "from": "variant",
+      "to": "acceptance",
+      "requiredCriteria": ["criterion:variant-pinned", "criterion:cost-snapshot-isolated"],
+      "approverRoles": ["role:owner"],
+      "failClosed": true,
+      "reversible": false
+    },
+    {
+      "action": "authorize-deployment",
+      "from": "acceptance",
+      "to": "deployment",
+      "requiredCriteria": ["criterion:acceptance-digest-pinned", "criterion:authority-verified"],
+      "approverRoles": ["role:client-approver"],
+      "failClosed": true,
+      "reversible": false
+    },
+    {
+      "action": "complete-handover",
+      "from": "deployment",
+      "to": "handover",
+      "requiredCriteria": ["criterion:deployment-receipt-recorded", "criterion:acceptance-tests-passed"],
+      "approverRoles": ["role:delivery-approver"],
+      "failClosed": true,
+      "reversible": false
+    },
+    {
+      "action": "request-scope-change-from-acceptance",
+      "from": "acceptance",
+      "to": "scope-change",
+      "requiredCriteria": ["criterion:change-request-recorded", "criterion:new-revision-id-assigned"],
+      "approverRoles": ["role:change-approver"],
+      "failClosed": true,
+      "reversible": true,
+      "compensatingAction": "reopen-variant"
+    },
+    {
+      "action": "request-scope-change-from-deployment",
+      "from": "deployment",
+      "to": "scope-change",
+      "requiredCriteria": ["criterion:change-request-recorded", "criterion:accepted-snapshot-preserved"],
+      "approverRoles": ["role:change-approver"],
+      "failClosed": true,
+      "reversible": true,
+      "compensatingAction": "reopen-variant"
+    },
+    {
+      "action": "reopen-variant",
+      "from": "scope-change",
+      "to": "variant",
+      "requiredCriteria": ["criterion:accepted-snapshot-preserved", "criterion:new-revision-id-assigned"],
+      "approverRoles": ["role:change-approver"],
+      "failClosed": true,
+      "reversible": false
+    }
+  ]
+}
