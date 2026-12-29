@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-twin-lifecycle",
+  "repository": "https://github.com/wellmanifest/twin-lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "twin_lifecycle_run_all",
+      "name": "twin_lifecycle_run_all",
+      "uri": "proc://wellmanifest-twin-lifecycle/conformance/run-all/v1",
+      "desc": "Run all read-only twin-lifecycle conformance and adversarial checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["twin-lifecycle", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "twin_lifecycle_validate_blueprint",
+      "name": "twin_lifecycle_validate_blueprint",
+      "uri": "proc://wellmanifest-twin-lifecycle/validate/blueprint/v1",
+      "desc": "Validate a twin-lifecycle blueprint document fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_blueprint",
+      "tags": ["twin-lifecycle", "blueprint", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc"],
+        "properties": {
+          "doc": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "twin_lifecycle_validate_receipt",
+      "name": "twin_lifecycle_validate_receipt",
+      "uri": "proc://wellmanifest-twin-lifecycle/validate/receipt/v1",
+      "desc": "Validate a twin-lifecycle transition receipt against its blueprint.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_receipt",
+      "tags": ["twin-lifecycle", "receipt", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc", "blueprint"],
+        "properties": {
+          "doc": {"type": "object"},
+          "blueprint": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "twin_lifecycle_validate_targets",
+      "name": "twin_lifecycle_validate_targets",
+      "uri": "proc://wellmanifest-twin-lifecycle/validate/targets/v1",
+      "desc": "Validate twin-lifecycle document target paths read-only.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:validate_targets",
+      "tags": ["twin-lifecycle", "targets", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["targets"],
+        "properties": {
+          "targets": {"type": "array", "items": {"type": "string"}},
+          "blueprint_paths": {"type": ["array", "null"], "items": {"type": "string"}}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
