@@ -1,0 +1,30 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/twin-lifecycle/tl-02",
+  "repository": "wellmanifest/twin-lifecycle",
+  "pr_number": 34,
+  "pr_url": "https://github.com/wellmanifest/twin-lifecycle/pull/34",
+  "head_sha": "082864b1e71b9428cc3c571a7e7b13fdad4f8d38",
+  "merge_commit": "fd80810189f965f10aca6ce45937b639c76b1044",
+  "review_id": "PRR_kwDOT4HscM8AAAABgxEGtw",
+  "fixture_files": {
+    "docs/TWIN_BINDING.md": "376c20fe37bf34db8a383a96774f0855da8dfa60a9000ff7679bf4cf448a8b6b",
+    "standard/blueprint.offer-delivery.json": "4952dc75db49a66c7c9ba2ce32f313ca38a025df45883f94c8c45f34830e9247",
+    "standard/test_offer_delivery.py": "fe5c7920094fb8158b718d270b83079cff5d8f8c260ee4671760c2279e560aea"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/twin-lifecycle/tl-02#primary:87b4a3b619206287",
+      "criterion_version": 1,
+      "criterion_sha256": "87b4a3b6192062874c1e6e7048f0dec3c3f84db275995f9d1d3db5dd65b7fb79",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/twin-lifecycle/pull/34@fd80810189f965f10aca6ce45937b639c76b1044",
+      "observed_at": "2026-12-24T09:09:10Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-029",
+  "summary": "Split PR-34 compound task_ref into single-task tl-01 and tl-02 evidence files",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-029/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-34.json",
+    "docs/evidence/PR-34-tl02.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7e225b9c797459a1d454fa13b791fa55f68a6165",
+    "targetBranch": "main",
+    "outcome": "Split compound task_ref wellmanifest/twin-lifecycle/tl-01+tl-02 in docs/evidence/PR-34.json into single-task docs/evidence/PR-34.json (tl-01) and docs/evidence/PR-34-tl02.json (tl-02) preserving exact PR #34 pins and HOLD/non-authority flags.",
+    "nonGoals": [
+      "Modifying standard/*, docs/TWIN_BINDING.md, or existing validators.",
+      "Granting acceptance_granted or execution_authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep one single-task task_ref per wellmanifest.urg/criterion-evidence-record/v1alpha1 file so strict header parsers validate both tl-01 and tl-02 without collision while preserving exact PR #34 commit and blob provenance.",
+      "components": [
+        {
+          "name": "tl-01-tl-02-evidence",
+          "paths": [
+            "docs/evidence/PR-34.json",
+            "docs/evidence/PR-34-tl02.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 standard/conformance.py --all",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s standard -q"
+        ],
+        "evidence": "project/ticket-029/README.md"
+      }
+    ]
+  }
+}
