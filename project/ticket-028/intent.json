@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-028",
+  "summary": "Publish versioned criterion evidence PR-34.json for TL-01 and TL-02",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-028/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-34.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1483c077c99f8d62ce8c263d37f66eef6bb60b3c",
+    "targetBranch": "main",
+    "outcome": "Publish versioned, host-path-free criterion evidence docs/evidence/PR-34.json binding wellmanifest/twin-lifecycle/tl-01#primary:990dc3c2ad06cda1 and wellmanifest/twin-lifecycle/tl-02#primary:87b4a3b619206287 to independently verified PR #34 (merge fd80810189f965f10aca6ce45937b639c76b1044, review PRR_kwDOT4HscM8AAAABgxEGtw) without granting acceptance or execution authority.",
+    "nonGoals": [
+      "Modifying standard/*, docs/TWIN_BINDING.md, or existing validators.",
+      "Granting acceptance_granted or execution_authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Store strict JSON evidence matching wellmanifest.urg/criterion-evidence-record/v1alpha1 at docs/evidence/PR-34.json without self-referential evidence_sha256, pinning docs/TWIN_BINDING.md, standard/blueprint.offer-delivery.json, and standard/test_offer_delivery.py SHA-256 digests.",
+      "components": [
+        {
+          "name": "tl-01-tl-02-evidence",
+          "paths": [
+            "docs/evidence/PR-34.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 standard/conformance.py --all"
+        ],
+        "evidence": "docs/evidence/PR-34.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s standard -q"
+        ],
+        "evidence": "docs/evidence/PR-34.json"
+      }
+    ]
+  }
+}
