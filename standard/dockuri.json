@@ -20,7 +20,95 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "positiveDocuments",
+          "ecosystemBindings",
+          "tailoredBlueprints",
+          "adversarialRejected",
+          "referenceBlueprint",
+          "lifecycleSourceRevision",
+          "lifecycleValidatorDigest",
+          "lifecycleProfileDigest",
+          "schemaDigest",
+          "grammarDigest"
+        ],
+        "properties": {
+          "schema": {"type": "string", "const": "wellmanifest.twin-lifecycle-conformance/v1"},
+          "ok": {"type": "boolean"},
+          "positiveDocuments": {"type": "integer"},
+          "ecosystemBindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["bindingId", "blueprint", "acts"],
+              "properties": {
+                "bindingId": {"type": "string"},
+                "blueprint": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["blueprintId", "version", "definitionUri", "definitionDigest", "immutable"],
+                  "properties": {
+                    "blueprintId": {"type": "string"},
+                    "version": {"type": "string"},
+                    "definitionUri": {"type": "string"},
+                    "definitionDigest": {"type": "string"},
+                    "immutable": {"type": "boolean"}
+                  }
+                },
+                "acts": {"type": "boolean"}
+              }
+            }
+          },
+          "tailoredBlueprints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["blueprintId", "version", "definitionUri", "definitionDigest", "immutable"],
+              "properties": {
+                "blueprintId": {"type": "string"},
+                "version": {"type": "string"},
+                "definitionUri": {"type": "string"},
+                "definitionDigest": {"type": "string"},
+                "immutable": {"type": "boolean"}
+              }
+            }
+          },
+          "adversarialRejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["case", "code"],
+              "properties": {
+                "case": {"type": "string"},
+                "code": {"type": "string"}
+              }
+            }
+          },
+          "referenceBlueprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["blueprintId", "version", "definitionUri", "definitionDigest", "immutable"],
+            "properties": {
+              "blueprintId": {"type": "string"},
+              "version": {"type": "string"},
+              "definitionUri": {"type": "string"},
+              "definitionDigest": {"type": "string"},
+              "immutable": {"type": "boolean"}
+            }
+          },
+          "lifecycleSourceRevision": {"type": "string"},
+          "lifecycleValidatorDigest": {"type": "string"},
+          "lifecycleProfileDigest": {"type": "string"},
+          "schemaDigest": {"type": "string"},
+          "grammarDigest": {"type": "string"}
+        }
       }
     },
     {
@@ -40,7 +128,90 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "kind",
+          "blueprintId",
+          "version",
+          "definitionUri",
+          "intent",
+          "immutable",
+          "initialStage",
+          "approverRoles",
+          "replayExecutesTransitions",
+          "approvalGrantsAuthority",
+          "stages",
+          "transitions"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "kind": {"type": "string"},
+          "blueprintId": {"type": "string"},
+          "version": {"type": "string"},
+          "definitionUri": {"type": "string"},
+          "intent": {"type": "string"},
+          "immutable": {"type": "boolean"},
+          "initialStage": {"type": "string"},
+          "approverRoles": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "replayExecutesTransitions": {"type": "boolean"},
+          "approvalGrantsAuthority": {"type": "boolean"},
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "intent",
+                "entryCriteria",
+                "exitCriteria",
+                "requiredArtifacts",
+                "repeatable",
+                "terminal"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "intent": {"type": "string"},
+                "entryCriteria": {"type": "array", "items": {"type": "string"}},
+                "exitCriteria": {"type": "array", "items": {"type": "string"}},
+                "requiredArtifacts": {"type": "array", "items": {"type": "string"}},
+                "repeatable": {"type": "boolean"},
+                "terminal": {"type": "boolean"}
+              }
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "from",
+                "to",
+                "requiredCriteria",
+                "approverRoles",
+                "failClosed",
+                "reversible"
+              ],
+              "properties": {
+                "action": {"type": "string"},
+                "from": {"type": "string"},
+                "to": {"type": "string"},
+                "requiredCriteria": {"type": "array", "items": {"type": "string"}},
+                "approverRoles": {"type": "array", "items": {"type": "string"}},
+                "failClosed": {"type": "boolean"},
+                "reversible": {"type": "boolean"},
+                "compensatingAction": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -82,7 +253,33 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "ok", "checkedCount", "checkedTargets", "findings"],
+        "properties": {
+          "schema": {"type": "string", "const": "wellmanifest.twin-lifecycle-conformance/v1"},
+          "ok": {"type": "boolean"},
+          "checkedCount": {"type": "integer"},
+          "checkedTargets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "kind"],
+              "properties": {
+                "path": {"type": "string"},
+                "kind": {"type": "string"}
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "null"]}
+            }
+          }
+        }
       }
     }
   ]
